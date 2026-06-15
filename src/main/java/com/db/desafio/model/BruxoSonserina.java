@@ -19,4 +19,9 @@ public class BruxoSonserina extends Bruxo implements Magia{
     public void lancarFeitico() {
         System.out.println("Serpensortia! - O bruxo da Sonserina lançou seu feitiço!");
     }
+
+    @Override
+    public String getNomeFeitico() {
+        return "Serpensortia";
+    }
 }

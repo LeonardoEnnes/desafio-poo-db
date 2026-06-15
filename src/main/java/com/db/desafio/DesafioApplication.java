@@ -6,7 +6,6 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import com.db.desafio.model.Bruxo;
 import com.db.desafio.model.BruxoGrifinoria;
 import com.db.desafio.model.BruxoSonserina;
-import com.db.desafio.model.Magia;
 import com.db.desafio.model.dtos.BruxoRequestDTO;
 import com.db.desafio.model.dtos.BruxoResponseDTO;
 
@@ -19,7 +18,6 @@ public class DesafioApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) throws Exception {
-		// TODO Auto-generated method stub
 		System.out.println("\n=================================================");
         System.out.println("DESAFIO");
         System.out.println("=================================================\n");
@@ -36,17 +34,12 @@ public class DesafioApplication implements CommandLineRunner {
         bruxo1.mostrarInformacoes();
         bruxo2.mostrarInformacoes();
 
-        if (bruxo1 instanceof Magia magiaGrifinoria) {
-            magiaGrifinoria.lancarFeitico();
-        }
-        
-        if (bruxo2 instanceof Magia magiaSonserina) {
-            magiaSonserina.lancarFeitico();
-        }
+        bruxo1.lancarFeitico();
+        bruxo2.lancarFeitico();
 
         System.out.println("\n--- 4. saida de dados ---");
-        BruxoResponseDTO response1 = gerarResponseDTO(bruxo1, "Expelliarmus");
-        BruxoResponseDTO response2 = gerarResponseDTO(bruxo2, "Serpensortia");
+        BruxoResponseDTO response1 = gerarResponseDTO(bruxo1);
+        BruxoResponseDTO response2 = gerarResponseDTO(bruxo2);
 
         System.out.println("Response 1 -> Nome: " + response1.getNome() + " | Casa: " + response1.getCasa() + " | Magia: " + response1.getTipoMagia());
         System.out.println("Response 2 -> Nome: " + response2.getNome() + " | Casa: " + response2.getCasa() + " | Magia: " + response2.getTipoMagia());
@@ -64,8 +57,8 @@ public class DesafioApplication implements CommandLineRunner {
         };
     }
 
-    private BruxoResponseDTO gerarResponseDTO(Bruxo bruxo, String tipoMagia) {
-        return new BruxoResponseDTO(bruxo.getNome(), bruxo.getCasa(), tipoMagia);
+    private BruxoResponseDTO gerarResponseDTO(Bruxo bruxo) {
+        return new BruxoResponseDTO(bruxo.getNome(), bruxo.getCasa(), bruxo.getNomeFeitico());
     }
 }
 

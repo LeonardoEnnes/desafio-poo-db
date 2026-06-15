@@ -9,7 +9,7 @@ import jakarta.persistence.InheritanceType;
 
 @Entity
 @Inheritance(strategy =  InheritanceType.SINGLE_TABLE)
-public class Bruxo {
+public abstract class Bruxo implements Magia { // coloquei abstract para n permitir a criacao de obj diretamente dessa classe, já que ela é mais genérica
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
